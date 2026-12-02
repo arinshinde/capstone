@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A.S. — Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf7f2;
+      --sand: #e8dcc8;
+      --tan: #c9b99a;
+      --brown: #8b7355;
+      --dark-brown: #4a3728;
+      --charcoal: #2c2416;
+      --accent: #b5824a;
+      --grain-opacity: 0.04;
+    }
+ 
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      background-color: var(--cream);
+      color: var(--charcoal);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+ 
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: var(--grain-opacity);
+      pointer-events: none;
+      z-index: 1000;
+    }
+ 
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 60px;
+      mix-blend-mode: normal;
+    }
+ 
+    nav::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, var(--cream) 0%, transparent 100%);
+      opacity: 0.9;
+      z-index: -1;
+    }
+ 
+    .monogram {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--dark-brown);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .monogram span {
+      display: inline-block;
+      width: 1px;
+      height: 22px;
+      background: var(--tan);
+      margin: 0 4px;
+    }
+ 
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+ 
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+ 
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--dark-brown); }
+    .nav-links a:hover::after { width: 100%; }
+ 
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+ 
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px 60px 80px;
+      position: relative;
+      z-index: 2;
+    }
+ 
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+ 
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(64px, 7vw, 100px);
+      font-weight: 300;
+      line-height: 0.95;
+      color: var(--dark-brown);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+ 
+    .hero-title em {
+      font-style: italic;
+      color: var(--brown);
+    }
+ 
+    .hero-subtitle {
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--brown);
+      max-width: 280px;
+      line-height: 1.9;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+ 
+    .hero-scroll {
+      margin-top: 64px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1s forwards;
+    }
+ 
+    .hero-scroll span {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--tan);
+    }
+ 
+    .scroll-line {
+      width: 48px;
+      height: 1px;
+      background: var(--tan);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: var(--accent);
+      animation: slideRight 2s ease infinite;
+    }
+ 
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .hero-image-container {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      animation: fadeIn 1.2s ease 0.2s forwards;
+    }
+ 
+    /* Filmic placeholder image using CSS */
+    .hero-film-bg {
+      width: 100%; height: 100%;
+      background:
+        radial-gradient(ellipse at 30% 40%, rgba(185, 145, 90, 0.35) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 70%, rgba(139, 100, 60, 0.25) 0%, transparent 50%),
+        linear-gradient(160deg, #c4a882 0%, #9e7a50 30%, #6b4e2e 60%, #3d2b1a 100%);
+      filter: contrast(1.05) saturate(0.85);
+    }
+ 
+    .hero-film-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--cream) 0%, transparent 40%);
+    }
+ 
+    .film-label {
+      position: absolute;
+      bottom: 40px; right: 40px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      font-style: italic;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.5);
+      writing-mode: vertical-rl;
+    }
+ 
+    /* GALLERY GRID SECTION */
+    .section-intro {
+      padding: 80px 60px 20px;
+      display: flex;
+      align-items: baseline;
+      gap: 32px;
+    }
+ 
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+ 
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--sand);
+    }
+ 
+    .categories {
+      padding: 40px 60px 120px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+ 
+    .cat-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+ 
+    .cat-bg {
+      width: 100%; height: 100%;
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+ 
+    .cat-card:hover .cat-bg { transform: scale(1.05); }
+ 
+    /* Urban */
+    .cat-urban .cat-bg {
+      background:
+        linear-gradient(180deg, rgba(44,36,22,0.1) 0%, rgba(44,36,22,0.6) 100%),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 60px),
+        linear-gradient(135deg, #c8bfb0 0%, #8a8070 30%, #5a5248 60%, #2c2820 100%);
+    }
+ 
+    /* Nature */
+    .cat-nature .cat-bg {
+      background:
+        linear-gradient(180deg, rgba(44,36,22,0.05) 0%, rgba(44,36,22,0.55) 100%),
+        radial-gradient(ellipse at 60% 30%, rgba(160, 180, 120, 0.4) 0%, transparent 50%),
+        linear-gradient(160deg, #d4c9a8 0%, #a8b87a 20%, #7a9450 40%, #4a6630 65%, #2a3e18 100%);
+    }
+ 
+    /* Abstract */
+    .cat-abstract .cat-bg {
+      background:
+        linear-gradient(180deg, rgba(44,36,22,0.05) 0%, rgba(44,36,22,0.55) 100%),
+        radial-gradient(circle at 40% 60%, rgba(181, 130, 74, 0.5) 0%, transparent 45%),
+        radial-gradient(circle at 70% 30%, rgba(139, 100, 60, 0.35) 0%, transparent 40%),
+        linear-gradient(120deg, #e8d0a8 0%, #c49060 30%, #8b5e30 60%, #4a2e10 100%);
+    }
+ 
+    .cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(44,36,22,0.75) 0%, transparent 60%);
+      transition: opacity 0.4s ease;
+    }
+ 
+    .cat-card:hover .cat-overlay { opacity: 0.9; }
+ 
+    .cat-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px 28px;
+      transform: translateY(8px);
+      transition: transform 0.4s ease;
+    }
+ 
+    .cat-card:hover .cat-info { transform: translateY(0); }
+ 
+    .cat-number {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: var(--tan);
+      margin-bottom: 10px;
+      display: block;
+    }
+ 
+    .cat-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 300;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+      display: block;
+      line-height: 1;
+    }
+ 
+    .cat-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--tan);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
+    }
+ 
+    .cat-card:hover .cat-arrow { opacity: 1; transform: translateX(0); }
+ 
+    .cat-arrow::after {
+      content: '→';
+      font-size: 14px;
+      color: var(--accent);
+    }
+ 
+    /* ABOUT TEASER */
+    .about-teaser {
+      background: var(--dark-brown);
+      padding: 100px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .about-teaser::before {
+      content: 'J.R.';
+      position: absolute;
+      right: -20px; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 280px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+      pointer-events: none;
+    }
+ 
+    .about-text-label {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+ 
+    .about-text-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4vw, 54px);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 28px;
+    }
+ 
+    .about-text-title em { font-style: italic; color: var(--tan); }
+ 
+    .about-text-body {
+      font-size: 13px;
+      color: var(--tan);
+      line-height: 2;
+      max-width: 400px;
+      margin-bottom: 36px;
+    }
+ 
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 32px;
+      border: 1px solid rgba(201, 185, 154, 0.3);
+      color: var(--cream);
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .btn-outline::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: translateX(-100%);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: -1;
+    }
+ 
+    .btn-outline:hover { border-color: var(--accent); }
+    .btn-outline:hover::before { transform: translateX(0); }
+ 
+    .about-visual {
+      position: relative;
+      height: 420px;
+    }
+ 
+    .about-film-frame {
+      position: absolute;
+      width: 260px; height: 340px;
+      top: 20px; left: 40px;
+      background: linear-gradient(135deg, #c4a070 0%, #8a6040 50%, #4a3020 100%);
+      border: 1px solid rgba(201, 185, 154, 0.15);
+    }
+ 
+    .about-film-frame-2 {
+      position: absolute;
+      width: 200px; height: 260px;
+      bottom: 0; right: 20px;
+      background: linear-gradient(160deg, #a09070 0%, #706040 50%, #3a2a18 100%);
+      border: 1px solid rgba(201, 185, 154, 0.1);
+    }
+ 
+    .film-strip {
+      position: absolute;
+      top: 0; right: -10px;
+      width: 28px; height: 100%;
+      background: var(--charcoal);
+      display: flex; flex-direction: column;
+      gap: 4px; padding: 12px 6px;
+    }
+ 
+    .film-hole {
+      width: 14px; height: 10px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+ 
+    /* FOOTER */
+    footer {
+      padding: 40px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--sand);
+    }
+ 
+    .footer-mono {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--brown);
+    }
+ 
+    .footer-copy {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--tan);
+    }
+ 
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+ 
+    @keyframes slideRight {
+      0%   { left: -100%; }
+      100% { left: 100%; }
+    }
+  </style>
+</head>
+<body>
+ 
+  <nav>
+    <a class="monogram" href="index.html">J<span></span>R</a>
+    <ul class="nav-links">
+      <li><a href="urban.html">Urban</a></li>
+      <li><a href="nature.html">Nature</a></li>
+      <li><a href="abstract.html">Abstract</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+ 
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Photography Portfolio</p>
+      <h1 class="hero-title">Light &<br><em>Shadow</em></h1>
+      <p class="hero-subtitle">A collection of moments captured in analog warmth — exploring the world through texture, tone, and time.</p>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        <span>Explore the work</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-container">
+        <div class="hero-film-bg"></div>
+        <div class="hero-film-overlay"></div>
+        <span class="film-label">35mm — ongoing</span>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- CATEGORIES -->
+  <div class="section-intro">
+    <span class="section-label">Collections</span>
+    <div class="section-rule"></div>
+  </div>
+ 
+  <section class="categories">
+    <a class="cat-card cat-urban" href="urban.html">
+      <div class="cat-bg"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <span class="cat-number">01</span>
+        <span class="cat-name">Urban</span>
+        <span class="cat-arrow">View series</span>
+      </div>
+    </a>
+    <a class="cat-card cat-nature" href="nature.html">
+      <div class="cat-bg"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <span class="cat-number">02</span>
+        <span class="cat-name">Nature</span>
+        <span class="cat-arrow">View series</span>
+      </div>
+    </a>
+    <a class="cat-card cat-abstract" href="abstract.html">
+      <div class="cat-bg"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <span class="cat-number">03</span>
+        <span class="cat-name">Abstract</span>
+        <span class="cat-arrow">View series</span>
+      </div>
+    </a>
+  </section>
+ 
+  <!-- ABOUT TEASER -->
+  <section class="about-teaser">
+    <div>
+      <p class="about-text-label">The Photographer</p>
+      <h2 class="about-text-title">Chasing the <em>unnoticed</em><br>in the everyday</h2>
+      <p class="about-text-body">With a camera in hand and a love for grain and golden hour, I document the world in its most honest form — unhurried, unfiltered, and alive.</p>
+      <a class="btn-outline" href="about.html">Read my story →</a>
+    </div>
+    <div class="about-visual">
+      <div class="about-film-frame">
+        <div class="film-strip">
+          <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+          <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+          <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+          <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        </div>
+      </div>
+      <div class="about-film-frame-2"></div>
+    </div>
+  </section>
+ 
+  <footer>
+    <span class="footer-mono">J · R</span>
+    <span class="footer-copy">© 2026 — All rights reserved</span>
+  </footer>
+ 
+</body>
+</html>

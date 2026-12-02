@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abstract — Arin Shinde Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --sand: #e8dcc8;
+      --tan: #c9b99a;
+      --brown: #8b7355;
+      --dark-brown: #4a3728;
+      --charcoal: #2c2416;
+      --accent: #b5824a;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--cream); color: var(--charcoal); font-family: 'Jost', sans-serif; font-weight: 300; }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.04; pointer-events: none; z-index: 1000;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 60px;
+    }
+    nav::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--cream) 0%, transparent 100%); opacity: 0.9; z-index: -1; }
+    .monogram { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; letter-spacing: 0.12em; color: var(--dark-brown); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .monogram span { display: inline-block; width: 1px; height: 22px; background: var(--tan); margin: 0 4px; }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brown); text-decoration: none; transition: color 0.3s; position: relative; }
+    .nav-links a.active { color: var(--dark-brown); }
+    .nav-links a.active::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 100%; height: 1px; background: var(--accent); }
+    .nav-links a:hover { color: var(--dark-brown); }
+
+    /* PAGE HERO */
+    .page-hero {
+      height: 70vh; display: flex; align-items: flex-end;
+      padding: 80px 60px; position: relative; overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(44,36,22,0.05) 0%, rgba(55,20,20,0.65) 100%),
+        radial-gradient(ellipse at 40% 30%, rgba(195,75,60,0.5) 0%, transparent 55%),
+        linear-gradient(160deg, #dcc5c5 0%, #b86e65 20%, #8e3f36 40%, #61221b 65%, #350f0c 100%);
+      filter: contrast(1.05) saturate(0.85);
+    }
+    .page-hero-content { position: relative; z-index: 2; }
+    .page-eyebrow { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--tan); margin-bottom: 16px; animation: fadeUp 0.7s ease 0.2s both; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(72px, 9vw, 130px); font-weight: 300; color: var(--cream); line-height: 0.9; animation: fadeUp 0.7s ease 0.35s both; }
+    .page-desc { margin-top: 24px; font-size: 13px; color: var(--tan); max-width: 380px; line-height: 1.9; animation: fadeUp 0.7s ease 0.5s both; }
+
+    /* GALLERY */
+    .gallery-section { padding: 80px 60px 120px; }
+    .gallery-meta {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 70px; border-bottom: 1px solid var(--sand); padding-bottom: 20px;
+    }
+    .gallery-meta-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+    .gallery-meta-count { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--tan); font-style: italic; }
+
+    /* Each photo entry alternates layout */
+    .photo-entry {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-bottom: 100px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .photo-entry:nth-child(1) { animation-delay: 0.1s; }
+    .photo-entry:nth-child(2) { animation-delay: 0.25s; direction: rtl; }
+    .photo-entry:nth-child(2) > * { direction: ltr; }
+    .photo-entry:nth-child(3) { animation-delay: 0.4s; }
+
+    .photo-frame {
+      position: relative; overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+
+    .photo-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.04) saturate(0.88);
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .photo-frame:hover img { transform: scale(1.04); }
+
+    /* Placeholder for missing photos */
+    .photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px;
+      border: 1px dashed var(--tan);
+      color: var(--tan);
+    }
+    .photo-placeholder .ph-icon { font-size: 32px; opacity: 0.4; }
+    .photo-placeholder .ph-text { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.5; }
+
+    /* Arizona placeholder */
+    .az-bg {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #c8804a 0%, #8b4a20 35%, #4a2810 65%, #1e1008 100%);
+    }
+    /* NH Cabin placeholder -> updated to red palette */
+    .nh-bg {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #b87070 0%, #8c4848 30%, #603030 60%, #3c1818 100%);
+    }
+
+    .film-corner {
+      position: absolute;
+      top: 0; left: 0;
+      width: 28px; height: 36px;
+      border-right: 1px solid rgba(245,240,232,0.3);
+      border-bottom: 1px solid rgba(245,240,232,0.3);
+    }
+    .film-corner-br {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 28px; height: 36px;
+      border-left: 1px solid rgba(245,240,232,0.3);
+      border-top: 1px solid rgba(245,240,232,0.3);
+    }
+
+    .photo-number {
+      position: absolute;
+      top: 16px; right: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px; font-style: italic;
+      color: rgba(245,240,232,0.55);
+      letter-spacing: 0.1em;
+    }
+
+    /* Text side */
+    .photo-text { padding-top: 12px; }
+
+    .photo-location {
+      font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .photo-location::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--tan); }
+
+    .photo-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 3.5vw, 52px);
+      font-weight: 300; color: var(--dark-brown);
+      line-height: 1; margin-bottom: 28px;
+    }
+    .photo-title em { font-style: italic; color: var(--brown); }
+
+    .photo-caption {
+      font-size: 13px; line-height: 2.1; color: var(--brown);
+      border-left: 2px solid var(--sand);
+      padding-left: 20px;
+    }
+
+    .photo-meta {
+      margin-top: 28px; padding-top: 24px;
+      border-top: 1px solid var(--sand);
+      display: flex; gap: 32px;
+    }
+    .meta-item {}
+    .meta-key { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--tan); margin-bottom: 4px; }
+    .meta-val { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-style: italic; color: var(--dark-brown); }
+
+    footer { padding: 40px 60px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--sand); }
+    .footer-mono { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; letter-spacing: 0.15em; color: var(--brown); }
+    .footer-copy { font-size: 10px; letter-spacing: 0.15em; color: var(--tan); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="monogram" href="index.html">A<span></span>S</a>
+    <ul class="nav-links">
+      <li><a href="urban.html">Urban</a></li>
+      <li><a href="nature.html">Nature</a></li>
+      <li><a href="abstract.html" class="active">Abstract</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <p class="page-eyebrow">Series 03</p>
+      <h1 class="page-title">Abstract</h1>
+      <p class="page-desc">Unseen textures, plays of refraction, form detached from function — exploring the world through pure light, color, and grain.</p>
+    </div>
+  </div>
+
+  <section class="gallery-section">
+    <div class="gallery-meta">
+      <span class="gallery-meta-label">Gallery</span>
+      <span class="gallery-meta-count">5 photographs</span>
+    </div>
+
+<!-- PHOTO 1: Houston -->
+    <div class="photo-entry">
+      <div class="photo-frame">
+        <img src="https://lh3.googleusercontent.com/d/1UaEsMmHlJHIEUhXvKW_s_i2T_mSkaEMZ" alt="Houston Sign">
+      </div>
+      <div class="photo-text">
+        <h2 class="photo-title">Houston<br><em>Sign</em></h2>
+        <p class="photo-caption">During this period in time, I felt rather excited but also engulfed by the new city of Houston. I was walking through the streets, and took a picture from below. I had been in the city of Houston for the Robotics World Championship. The focus of the picture was the sign because it was the only object on the wall at this restaurant. Therefore, I then decided to focus the camera on the LED sign and significantly lowered the exposure of all surrounding elements. In doing so, this made the sign seem like it was glowing in the darkness. In reality, the setting had adequate and visible lighting. </p>
+        <div class="meta-val">Robotics World Championship</div>
+      </div>
+    </div>
+
+    <!-- PHOTO 2: Canada -->
+    <div class="photo-entry">
+      <div class="photo-frame">
+        <img src="https://lh3.googleusercontent.com/d/14IojvNkrj7OfVOAw6O5qgn5t1URjEQY4" alt="Canada">
+        <div class="film-corner"></div>
+        <div class="film-corner-br"></div>
+        <span class="photo-number">02 / 04</span>
+      </div>
+      <div class="photo-text">
+        <h2 class="photo-title">Church<br><em>Nova Scotia</em></h2>
+        <p class="photo-caption">On Christmas vacation with my family, I had been traveling through Nova Scotia, Canada. During this time of year, the temperature had reached into very low 20s. I had also been very sick with a cold. When entering the church, I suddenly felt warm and the glowing lights behind the altar fascinated me. The designs and the way the colors complemented each other were aspects I aimed to focus on within the picture. Upon taking the picture, I made several changes in post-editing. I increased the definition to bring out the designs and lines on the ceiling. Furthermore, I proceeded to increase saturation which helped to develop a stark contrast with the bronze figures and architecture in the background. </p>
+        <div class="meta-val">Christmas Vacation</div>
+      </div>
+    </div>
+
+    <!-- PHOTO 3: Goa -->
+    <div class="photo-entry">
+      <div class="photo-frame">
+        <img src="https://lh3.googleusercontent.com/d/18YL1BBNxX3J9PWm3OrkSYKSqRSSvqlGe" alt="Goa Sunset">
+        <div class="film-corner"></div>
+        <div class="film-corner-br"></div>
+        <span class="photo-number">03 / 04</span>
+      </div>
+      <div class="photo-text">
+        <h2 class="photo-title">Worcester<br><em>Restaurant</em></h2>
+        <p class="photo-caption">My brother, mother, and I all went to an Italian restaurant in Worcester while my dad had been in Japan. The place stood out to me because there was a sense of authenticity with the objects such as an Italian painting and intentionally selecting furniture with Italian leather. My dish of chicken Parmesan was served on a platter and it was arranged with precision in an appealing manner. In order to capture the moment, I focused on the center of the restaurant which drew attention to the small details such as the candles and the impressive winery collection. A byproduct of this stylistic choice was that the viewer is inadvertently drawn to the side of the photo because the contrast between the light and dark is contrasted starkly.</p>
+        <div class="meta-val">Worcester Restaurant</div>
+      </div>
+    </div>
+
+    <!-- PHOTO 4: Goa 2 -->
+    <div class="photo-entry">
+      <div class="photo-frame">
+        <img src="https://lh3.googleusercontent.com/d/16uxzGGfAYj8c45t3vLiazmE_uJ8e6mbD" alt="Goa Sunset Perspective">
+        <div class="film-corner"></div>
+        <div class="film-corner-br"></div>
+        <span class="photo-number">04 / 04</span>
+      </div>
+      <div class="photo-text">
+        <h2 class="photo-title">BAPS Swaminarayan Akshardham<br><em>New Jersey, USA</em></h2>
+        <p class="photo-caption">
+After an exhausting trip to New York, my family had stopped at the largest temple in the world in New Jersey. The history of the temple is fascinating. The temple’s materials itself has been delivered from places all over the world such as Rajasthan. The employees or workers who had assembled the temple were volunteers. As a Hindu myself, this dedication toward religion resonated with me. When taking the picture, I first saw the clouds as bothersome because the picture would have been more appealing if there were no clouds. However, I began to try to visualize how I could use the clouds to my advantage. Noticing the blue tint in the clouds, I change the mode of my camera into “Dramatic Cool”. The marble of the temple had already been relatively grey allowing for the colors to complement one another. To reinforce the complement, I increased the definition of the temple to highlight the scale and magnitude of temple.</p>
+        <div class="meta-val">BAPS Swaminarayan Akshardham</div>
+      </div>
+    </div>
+
+    <!-- PHOTO 3: Goa -->
+    <div class="photo-entry">
+      <div class="photo-frame">
+        <img src="images/Rajasthan.jpeg" alt="Rajasthan">
+        <div class="film-corner"></div>
+        <div class="film-corner-br"></div>
+        <span class="photo-number">03 / 04</span>
+      </div>
+      <div class="photo-text">
+        <h2 class="photo-title">Kanwar Nagar<br><em>Rajasthan, India</em></h2>
+        <p class="photo-caption">I had visited Kanwar Nagar, Rajasthan while on a family vacation in India. This photo depicts the doors into the bedroom of a castle in Rajasthan. Walking around the castle, I felt a deep interest in the history of the castle and how people once lived in the castle. I took this picture to serve as a reminder of my own Indian heritage and where I come from. Therefore, I sought to preserve the patterns in the arches and the lighting specifically. However, I primarily made changes with regard to the angle of the photo. I found that the symmetry and precision of the arches to be the most standout feature. This led me to center the picture with one door in the middle. This created a uniform aesthetic that attracts the viewer to all details of the architecture.</p>
+        <div class="meta-val">Rajasthan, India</div>
+      </div>
+    </div>
+
+
+
+
+  </section>
+
+  <footer>
+    <span class="footer-mono">A · S</span>
+    <span class="footer-copy">© 2026 — Arin Shinde. All rights reserved</span>
+  </footer>

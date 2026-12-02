@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Arin Shinde Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf7f2;
+      --sand: #e8dcc8;
+      --tan: #c9b99a;
+      --brown: #8b7355;
+      --dark-brown: #4a3728;
+      --charcoal: #2c2416;
+      --accent: #b5824a;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--cream); color: var(--charcoal); font-family: 'Jost', sans-serif; font-weight: 300; min-height: 100vh; }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.04; pointer-events: none; z-index: 1000;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 60px;
+    }
+    nav::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--cream) 0%, transparent 100%); opacity: 0.9; z-index: -1; }
+    .monogram { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; letter-spacing: 0.12em; color: var(--dark-brown); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .monogram span { display: inline-block; width: 1px; height: 22px; background: var(--tan); margin: 0 4px; }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brown); text-decoration: none; transition: color 0.3s; position: relative; }
+    .nav-links a.active { color: var(--dark-brown); }
+    .nav-links a.active::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 100%; height: 1px; background: var(--accent); }
+    .nav-links a:hover { color: var(--dark-brown); }
+
+    .page-hero {
+      height: 55vh; display: flex; align-items: flex-end;
+      padding: 80px 60px; position: relative; overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(44,36,22,0.08) 0%, rgba(44,36,22,0.72) 100%),
+        radial-gradient(ellipse at 30% 40%, rgba(181,130,74,0.45) 0%, transparent 60%),
+        linear-gradient(150deg, #d8cab3 0%, #9b7e5b 35%, #5c442d 70%, #2c2416 100%);
+    }
+    .page-hero-content { position: relative; z-index: 2; }
+    .page-eyebrow { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--tan); margin-bottom: 16px; animation: fadeUp 0.7s ease 0.2s both; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(64px, 8vw, 118px); font-weight: 300; color: var(--cream); line-height: 0.92; animation: fadeUp 0.7s ease 0.35s both; }
+
+    .about-section {
+      padding: 90px 60px 120px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about-eyebrow { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+    .about-heading { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 3.5vw, 48px); font-weight: 300; color: var(--dark-brown); line-height: 1.15; margin-bottom: 28px; }
+    .about-heading em { font-style: italic; color: var(--brown); }
+    .about-body { font-size: 14px; line-height: 2.1; color: var(--brown); border-left: 2px solid var(--sand); padding-left: 22px; margin-bottom: 28px; }
+
+    .series-links {
+      border-top: 1px solid var(--sand);
+      padding-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .series-links-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--tan); margin-bottom: 6px; }
+    .series-link {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--sand);
+      text-decoration: none;
+      color: var(--dark-brown);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      transition: color 0.3s ease, padding-left 0.3s ease;
+    }
+    .series-link span { font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+    .series-link:hover { color: var(--accent); padding-left: 8px; }
+
+    footer { padding: 40px 60px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--sand); }
+    .footer-mono { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; letter-spacing: 0.15em; color: var(--brown); }
+    .footer-copy { font-size: 10px; letter-spacing: 0.15em; color: var(--tan); }
+
+    @media (max-width: 800px) {
+      nav, .page-hero, .about-section, footer { padding-left: 24px; padding-right: 24px; }
+      .about-section { grid-template-columns: 1fr; gap: 48px; }
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="monogram" href="index.html">A<span></span>S</a>
+    <ul class="nav-links">
+      <li><a href="urban.html">Urban</a></li>
+      <li><a href="nature.html">Nature</a></li>
+      <li><a href="abstract.html">Abstract</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <p class="page-eyebrow">The Photographer</p>
+      <h1 class="page-title">Arin Shinde</h1>
+    </div>
+  </div>
+
+  <section class="about-section">
+    <div>
+      <p class="about-eyebrow">Artist Statement</p>
+      <h2 class="about-heading">Chasing the <em>unnoticed</em> in the everyday</h2>
+      <p class="about-body">
+        With a camera in hand and a love for grain and golden hour, I document the world in its most honest form — unhurried, unfiltered, and alive.
+      </p>
+      <p class="about-body">
+        This capstone portfolio brings together moments across travel, architecture, and landscape — exploring how light, perspective, and subtle post-processing shape memory and mood.
+      </p>
+    </div>
+
+    <div class="series-links">
+      <p class="series-links-label">Explore Collections</p>
+      <a class="series-link" href="urban.html">01 · Urban <span>View series →</span></a>
+      <a class="series-link" href="nature.html">02 · Nature <span>View series →</span></a>
+      <a class="series-link" href="abstract.html">03 · Abstract <span>View series →</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-mono">A · S</span>
+    <span class="footer-copy">© 2026 — Arin Shinde. All rights reserved</span>
+  </footer>
+</body>
+</html>
