@@ -70,7 +70,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 60px;
-      align-items: start;
+      align-items: center;
       margin-bottom: 100px;
       opacity: 0;
       animation: fadeUp 0.8s ease forwards;
@@ -142,27 +142,27 @@
     }
 
     /* Text side */
-    .photo-text { padding-top: 12px; }
+    .photo-text { padding-top: 0; }
 
     .photo-location {
-      font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 16px;
+      font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 18px;
       display: flex; align-items: center; gap: 12px;
     }
     .photo-location::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--tan); }
 
     .photo-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(36px, 3.5vw, 52px);
+      font-size: clamp(42px, 4.2vw, 64px);
       font-weight: 300; color: var(--dark-brown);
-      line-height: 1; margin-bottom: 28px;
+      line-height: 1.02; margin-bottom: 32px;
     }
     .photo-title em { font-style: italic; color: var(--brown); }
 
     .photo-caption {
-      font-size: 13px; line-height: 2.1; color: var(--brown);
+      font-size: clamp(17px, 1.45vw, 22px); line-height: 1.85; color: var(--brown);
       border-left: 2px solid var(--sand);
-      padding-left: 20px;
+      padding-left: 26px;
     }
 
     .photo-meta {
@@ -171,8 +171,13 @@
       display: flex; gap: 32px;
     }
     .meta-item {}
-    .meta-key { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--tan); margin-bottom: 4px; }
-    .meta-val { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-style: italic; color: var(--dark-brown); }
+    .meta-key { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--tan); margin-bottom: 4px; }
+    .meta-val { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 1.4vw, 22px); font-style: italic; color: var(--dark-brown); margin-top: 24px; }
+
+    @media (max-width: 900px) {
+      .photo-entry { grid-template-columns: 1fr; gap: 32px; }
+      .gallery-section, nav, .page-hero, footer { padding-left: 24px; padding-right: 24px; }
+    }
 
     footer { padding: 40px 60px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--sand); }
     .footer-mono { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; letter-spacing: 0.15em; color: var(--brown); }
